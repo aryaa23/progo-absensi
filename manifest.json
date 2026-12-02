@@ -1,15 +1,18 @@
 {
-  "name": "PROGO Absensi",
-  "short_name": "Absensi",
-  "description": "Absensi karyawan PROBOX Indonesia & GOKU",
-  "start_url": "./",
-  "scope": "./",
+  "name": "PROGO Absensi V3",
+  "short_name": "PROGO Absensi",
+  "description": "Sistem Absensi PROBOX Indonesia & GOKU",
+  "start_url": "/",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#0a0f1f",
   "theme_color": "#0a0f1f",
+  "orientation": "portrait",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+    {
+      "src": "logo.png",
+      "sizes": "1357x793",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
