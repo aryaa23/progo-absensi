@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0f1f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>PROGO Absensi</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="mx-auto w-full max-w-[430px] min-h-screen relative">
+
+    <!-- Splash / loading awal -->
+    <section id="screen-boot" class="min-h-screen flex flex-col items-center justify-center gap-4 p-8 text-center">
+      <img src="icon.svg" class="w-20 h-20 rounded-3xl" alt="">
+      <div class="font-bold text-xl">PROGO Absensi</div>
+      <div class="spinner" id="boot-spin"></div>
+      <div id="boot-msg" class="muted text-sm">Memuat…</div>
+      <button id="boot-retry" class="btn btn-primary" hidden>Coba Lagi</button>
+    </section>
+
+    <!-- Login PIN -->
+    <section id="screen-login" class="min-h-screen flex flex-col px-6 pt-14 pb-8" hidden>
+      <button class="icon-btn js-theme absolute top-4 right-4" aria-label="Ganti tema"></button>
+      <div class="text-center">
+        <img src="icon.svg" class="w-16 h-16 rounded-2xl mx-auto" alt="">
+        <h1 class="text-2xl font-bold mt-4">PROGO Absensi</h1>
+        <p class="muted text-sm mt-1">PROBOX Indonesia &amp; GOKU</p>
+      </div>
+      <div class="mt-10 text-center">
+        <div class="muted text-sm">Masukkan PIN 4 digit</div>
+        <div id="pin-dots" class="pin-dots"></div>
+        <div id="pin-msg" class="text-sm mt-3" style="min-height:1.25rem"></div>
+      </div>
+      <div id="pin-pad" class="pin-pad mt-auto"></div>
+      <div class="text-center text-xs muted mt-5" id="app-ver"></div>
+    </section>
+
+    <!-- Aplikasi utama -->
+    <section id="screen-main" hidden>
+      <header class="app-head">
+        <div class="avatar" id="hd-av">A</div>
+        <div class="flex-1 min-w-0">
+          <div class="font-semibold truncate" id="hd-name">-</div>
+          <div class="muted text-xs truncate" id="hd-sub">-</div>
+        </div>
+        <button class="icon-btn js-theme" aria-label="Ganti tema"></button>
+        <button class="icon-btn" id="btn-logout" aria-label="Keluar"></button>
+      </header>
+      <main id="view"></main>
+      <nav id="bottom-nav" aria-label="Navigasi utama"></nav>
+    </section>
+  </div>
+
+  <div id="toast-root" aria-live="polite"></div>
+  <div id="sheet-root"></div>
+
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="absen.js"></script>
+  <script src="riwayat.js"></script>
+  <script src="admin-dash.js"></script>
+  <script src="admin-rekap.js"></script>
+  <script src="admin-manage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
