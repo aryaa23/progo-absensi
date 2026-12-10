@@ -1,82 +1,42 @@
 <!doctype html>
-<html lang="id" data-theme="dark">
+<html lang="id">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0a0f1f">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>PROGO Absensi</title>
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="logo.png" type="image/png">
-  <link rel="apple-touch-icon" href="logo.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="style.css">
+  <title>PROGO Absensi — Sudah Pindah</title>
+  <style>
+    :root { --bg:#0a0f1f; --card:#131b33; --line:#263156; --txt:#e8ecf9; --muted:#8a95b8; --brand:#6366f1; color-scheme: dark; }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f3f5fb; --card:#ffffff; --line:#dde2f0; --txt:#151b33; --muted:#667092; --brand:#4f46e5; color-scheme: light; }
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px; background:var(--bg); color:var(--txt);
+           font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .card { width:100%; max-width:400px; background:var(--card); border:1px solid var(--line); border-radius:24px; padding:28px 24px; text-align:center; }
+    img { width:72px; height:72px; border-radius:20px; }
+    h1 { font-size:1.35rem; margin:16px 0 8px; }
+    p { margin:0 0 12px; line-height:1.55; color:var(--muted); font-size:.95rem; }
+    .btn { display:block; margin-top:20px; padding:14px 16px; border-radius:16px; background:var(--brand); color:#fff; font-weight:700; text-decoration:none; }
+    .tip { margin-top:18px; padding:12px; border-radius:14px; border:1px solid var(--line); font-size:.82rem; color:var(--muted); text-align:left; }
+    .url { word-break:break-all; font-weight:700; color:var(--txt); }
+    footer { margin-top:18px; font-size:.75rem; color:var(--muted); }
+  </style>
 </head>
 <body>
-  <div id="app" class="mx-auto w-full max-w-[430px] min-h-screen relative">
-
-    <!-- Splash / loading awal -->
-    <section id="screen-boot" class="min-h-screen flex flex-col items-center justify-center gap-4 p-8 text-center">
-      <img src="logo.png" class="w-48 h-auto mx-auto mb-2 object-contain" alt="PROGO Absensi V3">
-      <div class="font-bold text-xl">PROGO Absensi</div>
-      <div class="spinner" id="boot-spin"></div>
-      <div id="boot-msg" class="muted text-sm">Memuat…</div>
-      <button id="boot-retry" class="btn btn-primary" hidden>Coba Lagi</button>
-    </section>
-
-    <!-- Login PIN -->
-    <section id="screen-login" class="min-h-screen flex flex-col px-6 pt-14 pb-8" hidden>
-      <button class="icon-btn js-theme absolute top-4 right-4" aria-label="Ganti tema"></button>
-      <div class="text-center">
-        <img src="logo.png" alt="PROGO Absensi V3" class="w-56 h-auto mx-auto mb-3 object-contain select-none">
-        <h1 class="text-2xl font-bold mt-4">PROGO Absensi</h1>
-        <p class="muted text-sm mt-1">PROBOX Indonesia &amp; GOKU</p>
-      </div>
-      <div class="mt-10 text-center">
-        <div class="muted text-sm">Masukkan PIN 4 digit</div>
-        <div id="pin-dots" class="pin-dots"></div>
-        <div id="pin-msg" class="text-sm mt-3" style="min-height:1.25rem"></div>
-      </div>
-      <div id="pin-pad" class="pin-pad mt-auto"></div>
-      <div class="text-center text-xs muted mt-5" id="app-ver"></div>
-      <div class="text-center text-xs muted mt-5" id="app-ver"></div>
-<footer class="text-center text-xs muted mt-1.5 opacity-80">
-  Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:opacity-100">RyaaGoods</a>
-</footer>
-    </section>
-
-    <!-- Aplikasi utama -->
-    <section id="screen-main" hidden>
-      <header class="app-head">
-        <div class="avatar" id="hd-av">A</div>
-        <div class="flex-1 min-w-0">
-          <div class="font-semibold truncate" id="hd-name">-</div>
-          <div class="muted text-xs truncate" id="hd-sub">-</div>
-        </div>
-        <button class="icon-btn js-theme" aria-label="Ganti tema"></button>
-        <button class="icon-btn" id="btn-logout" aria-label="Keluar"></button>
-          </header>
-    <main id="view"></main>
-    <footer class="text-center text-xs muted pt-2 pb-24 opacity-80">
-      Made with ☕ by <a href="https://linktr.ee/ryaagoods" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:opacity-100">RyaaGoods</a>
-    </footer>
-    <nav id="bottom-nav" aria-label="Navigasi utama"></nav>
-    </section>
-  </div>
-
-  <div id="toast-root" aria-live="polite"></div>
-  <div id="sheet-root"></div>
-
-  <script src="config.js"></script>
-  <script src="api.js"></script>
-  <script src="ui.js"></script>
-  <script src="absen.js"></script>
-  <script src="riwayat.js"></script>
-  <script src="admin-dash.js"></script>
-  <script src="admin-rekap.js"></script>
-  <script src="admin-manage.js"></script>
-  <script src="app.js"></script>
+  <main class="card">
+    <img src="icon.svg" alt="">
+    <h1>Aplikasi ini sudah pindah</h1>
+    <p>PROGO Absensi versi lama (V3) sudah tidak digunakan dan tidak menerima absensi lagi.</p>
+    <p>Silakan gunakan aplikasi absensi yang baru di alamat berikut:</p>
+    <div class="url">absensi-pg.pages.dev</div>
+    <a class="btn" href="https://absensi-pg.pages.dev">Buka Aplikasi Baru</a>
+    <div class="tip">
+      Jika Anda memasang aplikasi lama di layar utama HP, hapus ikon tersebut, lalu pasang ulang dari alamat baru lewat menu browser
+      (Tambahkan ke Layar Utama).
+    </div>
+    <footer>Ada kendala? Hubungi Admin.</footer>
+  </main>
 </body>
 </html>
